@@ -54,10 +54,11 @@ src/test/java/ar/edu/unsam/ddso/tp/
 docs/
 ├── api.md
 ├── arquitectura.md
+├── prueba-manual.md
 └── ...
 ```
 
-La API está documentada en [`docs/api.md`](docs/api.md). La arquitectura del sistema está documentada en [`docs/arquitectura.md`](docs/arquitectura.md).
+La API está documentada en [`docs/api.md`](docs/api.md), la arquitectura en [`docs/arquitectura.md`](docs/arquitectura.md) y la guía de prueba manual completa en [`docs/prueba-manual.md`](docs/prueba-manual.md).
 
 ## Cómo correr los tests
 
