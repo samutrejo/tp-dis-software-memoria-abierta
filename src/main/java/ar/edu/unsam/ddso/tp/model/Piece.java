@@ -12,7 +12,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Elemento físico del archivo (una foto, una carta, un documento). Es lo que los usuarios buscan. */
+/** Physical item of the archive (a photo, a letter, a document). It is what users search for. */
 @Entity
 @Table(name = "pieces")
 @Getter

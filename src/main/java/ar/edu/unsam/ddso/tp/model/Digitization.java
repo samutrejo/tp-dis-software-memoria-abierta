@@ -19,7 +19,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 /**
- * Recurso digital (URL y descripción) asociado a un {@link Piece} físico del archivo.
+ * Digital resource (URL and description) associated with a physical {@link Piece} of the archive.
  */
 @Entity
 @Table(name = "digitizations")
