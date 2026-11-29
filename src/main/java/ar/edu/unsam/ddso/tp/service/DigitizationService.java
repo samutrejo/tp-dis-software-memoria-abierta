@@ -13,7 +13,8 @@ import ar.edu.unsam.ddso.tp.repository.TagRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Service
 public class DigitizationService {
@@ -64,9 +65,11 @@ public class DigitizationService {
             throw new NotFoundException("Digitization " + digitizationId + " not found for piece " + pieceId);
         }
 
-        List<Long> tagIds = request.tagIds();
+        // Eliminar IDs repetidos para buscar cada tag una sola vez
+        List<Long> tagIds = request.tagIds().stream().distinct().toList();
 
-        List<Tag> tags = new ArrayList<>();
+        // Set: evita filas duplicadas en digitization_tags (PK compuesta)
+        Set<Tag> tags = new LinkedHashSet<>();
 
         for (Long tagId : tagIds) {
             tags.add(getTag(tagId));

@@ -64,7 +64,7 @@ class DigitizationServiceTest {
                                 "https://archivo.org/carta-frente.jpg",
                                 "Escaneo frente",
                                 piece,
-                                List.of()));
+                                Set.of()));
 
         // When
         DigitizationResponseDTO response = digitizationService.create(1L, request);
@@ -99,9 +99,9 @@ class DigitizationServiceTest {
                 .thenReturn(
                         List.of(
                                 new Digitization(
-                                        10L, "https://archivo.org/frente.jpg", "Frente", piece, List.of()),
+                                        10L, "https://archivo.org/frente.jpg", "Frente", piece, Set.of()),
                                 new Digitization(
-                                        11L, "https://archivo.org/dorso.jpg", "Dorso", piece, List.of())));
+                                        11L, "https://archivo.org/dorso.jpg", "Dorso", piece, Set.of())));
 
         // When
         List<DigitizationResponseDTO> response = digitizationService.findByPieceId(1L);
@@ -127,7 +127,7 @@ class DigitizationServiceTest {
         // Given
         Piece piece = new Piece(1L, "Carta de 1978", "Manuscrita", LocalDate.of(1978, 6, 25));
         Digitization digitization =
-                new Digitization(10L, "https://archivo.org/frente.jpg", "Frente", piece, List.of());
+                new Digitization(10L, "https://archivo.org/frente.jpg", "Frente", piece, Set.of());
         when(digitizationRepository.findById(10L)).thenReturn(Optional.of(digitization));
 
         // When
@@ -158,7 +158,7 @@ class DigitizationServiceTest {
         Piece piece = new Piece(pieceId, "Carta", "Desc", LocalDate.of(1978, 6, 25));
         Tag tag1 = new Tag(1L, "dictadura");
         Tag tag2 = new Tag(2L, "fotografia");
-        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, List.of());
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, Set.of());
 
         when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
         when(tagRepository.findById(1L)).thenReturn(Optional.of(tag1));
@@ -180,6 +180,31 @@ class DigitizationServiceTest {
     }
 
     @Test
+    void replaceTagsIgnoresDuplicateTagIds() {
+        // Given
+        Long pieceId = 1L;
+        Long digitizationId = 10L;
+        Piece piece = new Piece(pieceId, "Carta", "Desc", LocalDate.of(1978, 6, 25));
+        Tag tag1 = new Tag(1L, "dictadura");
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, Set.of());
+
+        when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
+        when(tagRepository.findById(1L)).thenReturn(Optional.of(tag1));
+        when(digitizationRepository.save(any(Digitization.class)))
+                .thenAnswer(inv -> inv.getArgument(0));
+
+        DigitizationTagsRequestDTO request = new DigitizationTagsRequestDTO(List.of(1L, 1L));
+
+        // When
+        DigitizationResponseDTO response = digitizationService.replaceTags(pieceId, digitizationId, request);
+
+        // Then
+        assertEquals(1, response.tags().size());
+        assertEquals("dictadura", response.tags().get(0).name());
+        verify(tagRepository, times(1)).findById(1L);
+    }
+
+    @Test
     void replaceTagsReplacesExistingTags() {
         // Given
         Long pieceId = 1L;
@@ -188,7 +213,7 @@ class DigitizationServiceTest {
         Tag oldTag = new Tag(1L, "dictadura");
         Tag newTag1 = new Tag(2L, "fotografia");
         Tag newTag2 = new Tag(3L, "derechos-humanos");
-        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, List.of(oldTag));
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, Set.of(oldTag));
 
         when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
         when(tagRepository.findById(2L)).thenReturn(Optional.of(newTag1));
@@ -215,7 +240,7 @@ class DigitizationServiceTest {
         Long digitizationId = 10L;
         Piece piece = new Piece(pieceId, "Carta", "Desc", LocalDate.of(1978, 6, 25));
         Tag oldTag = new Tag(1L, "dictadura");
-        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, List.of(oldTag));
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, Set.of(oldTag));
 
         when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
         when(digitizationRepository.save(any(Digitization.class)))
@@ -237,7 +262,7 @@ class DigitizationServiceTest {
         Long pieceId = 1L;
         Long digitizationId = 10L;
         Piece piece = new Piece(pieceId, "Carta", "Desc", LocalDate.of(1978, 6, 25));
-        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, List.of());
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", piece, Set.of());
 
         when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
         when(tagRepository.findById(1L)).thenReturn(Optional.of(new Tag(1L, "dictadura")));
@@ -271,7 +296,7 @@ class DigitizationServiceTest {
         Long otherPieceId = 2L;
         Long digitizationId = 10L;
         Piece otherPiece = new Piece(otherPieceId, "Otra pieza", "Desc", LocalDate.of(1978, 6, 25));
-        Digitization digitization = new Digitization(digitizationId, "url", "desc", otherPiece, List.of());
+        Digitization digitization = new Digitization(digitizationId, "url", "desc", otherPiece, Set.of());
 
         when(digitizationRepository.findById(digitizationId)).thenReturn(Optional.of(digitization));
 

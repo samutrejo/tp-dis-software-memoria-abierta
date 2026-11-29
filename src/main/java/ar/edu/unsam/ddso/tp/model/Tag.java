@@ -11,7 +11,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-/** Tag used to catalog digitalizations. Managed at runtime by an administrator. */
+/** Etiqueta usada para catalogar digitalizaciones. Administrable en tiempo de ejecución. */
 @Entity
 @Table(name = "tags")
 @Getter
