@@ -108,9 +108,9 @@ class PieceServiceTest {
         // Given
         LocalDate date = LocalDate.of(1978, 6, 25);
         Piece piece = new Piece(1L, "Letter", "Handwritten", date);
-        List<String> normalizedTags = List.of("fotografia", "carta");
+        List<String> tagsNormalizados = List.of("fotografia", "carta");
 
-        when(pieceRepository.searchByTags(null, null, null, normalizedTags))
+        when(pieceRepository.searchByTags(null, null, null, tagsNormalizados))
                 .thenReturn(List.of(piece));
 
         // When
@@ -126,7 +126,7 @@ class PieceServiceTest {
         assertEquals("Letter", response.get(0).name());
         assertEquals(date, response.get(0).date());
 
-        verify(pieceRepository).searchByTags(null, null, null, normalizedTags);
+        verify(pieceRepository).searchByTags(null, null, null, tagsNormalizados);
         verify(pieceRepository, never()).search(any(), any(), any());
     }
 }

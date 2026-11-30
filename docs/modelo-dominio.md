@@ -20,7 +20,7 @@ classDiagram
         -String url
         -String description
         -Piece piece
-        -Set~Tag~ tags
+        -List~Tag~ tags
     }
 
     class Tag {
@@ -45,7 +45,6 @@ classDiagram
 - **`Digitization * → * Tag` (`@ManyToMany`, `LAZY`):**
   - Resuelta con la tabla intermedia `digitization_tags` (`digitization_id`, `tag_id`).
   - `Digitization` es el lado dueño de la asociación (`Digitization.tags`).
-  - `Digitization.tags` es un `Set<Tag>`: así Hibernate crea la clave primaria compuesta `(digitization_id, tag_id)` y un mismo tag no puede quedar asociado dos veces.
 
 ## Decisiones de diseño
 

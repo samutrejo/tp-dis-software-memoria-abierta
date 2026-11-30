@@ -113,10 +113,10 @@ sequenceDiagram
     TR-->>-TS: existe?
 
     alt Tag ya existente (Regla de negocio)
-        Note over TS: Lanza BadRequestException("Tag 'x' already exists")
+        Note over TS: Lanza BadRequestException("Tag already exists")
         TS-->>TC: lanza BadRequestException
         TC-->>+GEH: captura BadRequestException
-        GEH-->>-Op: 400 Bad Request ({"error": "Tag 'x' already exists"})
+        GEH-->>-Op: 400 Bad Request (ErrorResponseDTO)
     else Tag no existente (Camino feliz)
         TS->>+TM: new Tag(null, tagName)
         TM-->>-TS: tag
@@ -183,7 +183,7 @@ sequenceDiagram
         Note over DS: Si no existe -> lanza NotFoundException
     end
 
-    DS->>+DM: setTags(tagsVerificados)
+    DS->>+DM: setTags(listaTagsVerificados)
     DM-->>-DS: ok (coleccion actualizada)
 
     DS->>+DR: save(digitization)
@@ -231,13 +231,13 @@ sequenceDiagram
     Note over PS: Normaliza tags: trim, minúsculas, distinct y elimina nulos/vacios
 
     alt Lista de tags no vacia
-        PS->>+PR: searchByTags(name, description, date, normalizedTags)
-        PR->>+DB: SELECT p FROM Piece p WHERE ... AND EXISTS (...) [JPQL]
+        PS->>+PR: searchByTags(name, description, date, tagsNormalizados)
+        PR->>+DB: SELECT DISTINCT p FROM pieces p WHERE ... AND EXISTS (...)
         DB-->>-PR: List<Piece>
         PR-->>-PS: pieces
     else Sin filtro de tags
         PS->>+PR: search(name, description, date)
-        PR->>+DB: SELECT p FROM Piece p WHERE (:name IS NULL OR ...) [JPQL]
+        PR->>+DB: SELECT p FROM pieces p WHERE (:name IS NULL OR ...)
         DB-->>-PR: List<Piece>
         PR-->>-PS: pieces
     end

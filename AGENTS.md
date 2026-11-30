@@ -84,9 +84,7 @@ Patrón para poder tener datos de prueba sin depender de la base real:
 
 ## Configuración
 
-- `application.properties`: `spring.application.name`, `spring.profiles.active`, el import
-  opcional de `.env` y las propiedades del bot (`telegram.bot.*`, `bot.api.base-url`), que se
-  leen de variables de entorno y son comunes a todos los perfiles.
+- `application.properties`: solo `spring.application.name` y `spring.profiles.active`.
 - Un `application-<profile>.properties` por entorno (`local`, `prod`), con la config de
   datasource/H2/JPA de ese entorno. `local` usa H2 con `create-drop` y consola habilitada;
   `prod` usa `update` y consola deshabilitada.

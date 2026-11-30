@@ -93,14 +93,14 @@ public class TelegramBotAdapter extends DefaultLongPollingUpdateConsumer {
 
         Matcher matcher = SEARCH_PATTERN.matcher(arguments);
 
-        int position = 0;
+        int posicion = 0;
 
         try {
             while (matcher.find()) {
 
-                String textBefore = arguments.substring(position, matcher.start());
+                String textoAnterior = arguments.substring(posicion, matcher.start());
 
-                if (!textBefore.isBlank()) {
+                if (!textoAnterior.isBlank()) {
                     return INVALID_SEARCH_MESSAGE;
                 }
 
@@ -123,10 +123,10 @@ public class TelegramBotAdapter extends DefaultLongPollingUpdateConsumer {
                             "Valor inesperado: " + matcher.group(1));
                 }
 
-                position = matcher.end();
+                posicion = matcher.end();
             }
 
-            if (!arguments.substring(position).isBlank()) {
+            if (!arguments.substring(posicion).isBlank()) {
                 return INVALID_SEARCH_MESSAGE;
             }
 

@@ -29,7 +29,7 @@ public class PieceService {
             LocalDate date,
             List<String> tags) {
 
-        List<String> normalizedTags = tags == null
+        List<String> tagsNormalizados = tags == null
                 ? List.of()
                 : tags.stream()
                         .filter(Objects::nonNull)
@@ -39,9 +39,9 @@ public class PieceService {
                         .distinct()
                         .toList();
 
-        List<Piece> pieces = normalizedTags.isEmpty()
+        List<Piece> pieces = tagsNormalizados.isEmpty()
                 ? pieceRepository.search(name, description, date)
-                : pieceRepository.searchByTags(name, description, date, normalizedTags);
+                : pieceRepository.searchByTags(name, description, date, tagsNormalizados);
 
         return pieces.stream()
                 .map(PieceResponseDTO::from)

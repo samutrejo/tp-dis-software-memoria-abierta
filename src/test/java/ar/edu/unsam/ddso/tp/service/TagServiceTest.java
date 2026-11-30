@@ -13,7 +13,7 @@ import ar.edu.unsam.ddso.tp.model.Tag;
 import ar.edu.unsam.ddso.tp.repository.DigitizationRepository;
 import ar.edu.unsam.ddso.tp.repository.TagRepository;
 import java.time.LocalDate;
-import java.util.LinkedHashSet;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
@@ -128,7 +128,7 @@ class TagServiceTest {
                         "https://archivo.org/carta.jpg",
                         "Frente",
                         piece,
-                        new LinkedHashSet<>(List.of(tagToDelete, otherTag)));
+                        new ArrayList<>(List.of(tagToDelete, otherTag)));
 
         when(tagRepository.findById(1L)).thenReturn(Optional.of(tagToDelete));
         when(digitizationRepository.findByTagsId(1L)).thenReturn(List.of(digitization));
@@ -138,7 +138,7 @@ class TagServiceTest {
 
         // Then
         assertEquals(1, digitization.getTags().size());
-        assertEquals(2L, digitization.getTags().iterator().next().getId());
+        assertEquals(2L, digitization.getTags().get(0).getId());
         verify(digitizationRepository).saveAll(List.of(digitization));
         verify(tagRepository).delete(tagToDelete);
     }

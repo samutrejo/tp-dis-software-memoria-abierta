@@ -11,8 +11,8 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -47,13 +47,13 @@ public class Digitization {
             name = "digitization_tags",
             joinColumns = @JoinColumn(name = "digitization_id"),
             inverseJoinColumns = @JoinColumn(name = "tag_id"))
-    private Set<Tag> tags = new LinkedHashSet<>();
+    private List<Tag> tags = new ArrayList<>();
 
     public Digitization(Long id, String url, String description, Piece piece) {
         this.id = id;
         this.url = url;
         this.description = description;
         this.piece = piece;
-        this.tags = new LinkedHashSet<>();
+        this.tags = new ArrayList<>();
     }
 }
